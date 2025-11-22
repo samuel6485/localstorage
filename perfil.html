@@ -4,54 +4,471 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil</title>
-    <link rel="stylesheet" href="CSS/estilos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <style>
+    body {
+      background: linear-gradient(135deg, #000000 0%, #1ab724 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }        .header-perfil {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        .header-perfil h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-perfil p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .perfil-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .perfil-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+    .perfil-header-card {
+      background: linear-gradient(135deg, #15b735 0%, #040404 100%);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+    }        .avatar-perfil {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+            border: 3px solid white;
+        }
+
+        .perfil-header-card h2 {
+            font-size: 24px;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .perfil-header-card p {
+            margin: 5px 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .perfil-body {
+            padding: 40px;
+        }
+
+        .perfil-seccion {
+            margin-bottom: 40px;
+        }
+
+        .perfil-seccion:last-child {
+            margin-bottom: 0;
+        }
+
+    .seccion-titulo {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .seccion-titulo i {
+      font-size: 18px;
+    }        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group-perfil {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group-perfil label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+    .form-group-perfil label i {
+      color: #000000;
+      font-size: 14px;
+    }        .form-group-perfil input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .form-group-perfil input {
+            padding: 13px 16px;
+            border: 2px solid #e8eef5;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+    .form-group-perfil input:focus {
+      outline: none;
+      border-color: #000000;
+      box-shadow: 0 0 0 0.2rem rgba(44, 90, 160, 0.15);
+    }        .form-group-perfil input[readonly] {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .form-group-perfil input[readonly]:focus {
+            border-color: #e0e0e0;
+            box-shadow: none;
+        }
+
+        .acciones-perfil {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-perfil {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-perfil {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    .btn-guardar {
+      background: linear-gradient(135deg, #bbb9b9 0%, #ffffff 100%);
+      color: rgb(0, 0, 0);
+    }
+
+    .btn-guardar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(8, 201, 21, 0.4);
+    }        .btn-volver {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-volver:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cerrar:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .info-estado {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .info-estado.show {
+            display: flex;
+        }
+
+        .info-estado i {
+            font-size: 16px;
+        }
+
+        .info-error {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            color: #c62828;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .info-error.show {
+            display: flex;
+        }
+
+        .info-error i {
+            font-size: 16px;
+        }
+
+        .campo-readonly {
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            .header-perfil h1 {
+                font-size: 24px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .perfil-body {
+                padding: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .acciones-perfil {
+                flex-direction: column;
+            }
+
+            .btn-perfil {
+                width: 100%;
+            }
+
+            .perfil-header-card {
+                padding: 30px 15px;
+            }
+
+            .avatar-perfil {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+        }
+
+        .position-relative {
+            position: relative;
+        }
+    </style>
 </head>
 <body onload="cargarDatosUsuario()">
-    <h1>Mi Perfil</h1>
-    <button type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+    <!-- Header -->
+    <div class="header-perfil">
+        <h1><i class="fas fa-user-circle"></i> Mi Perfil</h1>
+        <p>Gestiona tu información personal</p>
+    </div>
 
-    <form id="formPerfil">
-        <div class="form-group">
-            <label for="nombres">Nombres:</label>
-            <input type="text" id="nombres" required>
+    <!-- Contenedor Principal -->
+    <div class="perfil-container position-relative">
+        <!-- Botón Cerrar Sesión -->
+        <button class="btn-cerrar" onclick="cerrarSesion()">
+            <i class="fas fa-sign-out-alt"></i> Salir
+        </button>
+
+        <!-- Header Card con Avatar -->
+        <div class="perfil-header-card">
+            <div class="avatar-perfil">
+                <i class="fas fa-user"></i>
+            </div>
+            <h2 id="nombreCompleto">Tu Nombre</h2>
+            <p id="correoMostrado">tu@email.com</p>
         </div>
 
-        <div class="form-group">
-            <label for="apellidos">Apellidos:</label>
-            <input type="text" id="apellidos" required>
+        <!-- Cuerpo del Perfil -->
+        <div class="perfil-body">
+            <!-- Mensajes de estado -->
+            <div id="mensajeExito" class="info-estado">
+                <i class="fas fa-check-circle"></i>
+                <span id="textoExito">Cambios guardados exitosamente</span>
+            </div>
+
+            <div id="mensajeError" class="info-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="textoError">Error al guardar los cambios</span>
+            </div>
+
+            <form id="formPerfil">
+                <!-- Sección: Información Personal -->
+                <div class="perfil-seccion">
+                    <h3 class="seccion-titulo">
+                        <i class="fas fa-id-card"></i> Información Personal
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group-perfil">
+                            <label for="nombres">
+                                <i class="fas fa-user"></i> Nombres
+                            </label>
+                            <input type="text" id="nombres" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="form-group-perfil">
+                            <label for="apellidos">
+                                <i class="fas fa-user"></i> Apellidos
+                            </label>
+                            <input type="text" id="apellidos" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group-perfil">
+                            <label for="correo">
+                                <i class="fas fa-envelope"></i> Correo Electrónico
+                            </label>
+                            <input type="email" id="correo" placeholder="tu@email.com" required readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group-perfil">
+                            <label for="fechaNacimiento">
+                                <i class="fas fa-birthday-cake"></i> Fecha de Nacimiento
+                            </label>
+                            <input type="date" id="fechaNacimiento" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Seguridad - Cambiar Contraseña -->
+                <div class="perfil-seccion">
+                    <h3 class="seccion-titulo">
+                        <i class="fas fa-lock"></i> Seguridad
+                    </h3>
+
+                    <div class="form-row full">
+                        <div class="form-group-perfil">
+                            <label for="claveActual">
+                                <i class="fas fa-key"></i> Contraseña Actual
+                            </label>
+                            <input type="password" id="claveActual" placeholder="Ingresa tu contraseña actual para cambios">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group-perfil">
+                            <label for="nuevaClave">
+                                <i class="fas fa-lock"></i> Nueva Contraseña
+                            </label>
+                            <input type="password" id="nuevaClave" placeholder="Mínimo 8 caracteres (opcional)">
+                        </div>
+
+                        <div class="form-group-perfil">
+                            <label for="confirmarNuevaClave">
+                                <i class="fas fa-lock"></i> Confirmar Contraseña
+                            </label>
+                            <input type="password" id="confirmarNuevaClave" placeholder="Repite tu contraseña">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="acciones-perfil">
+                    <button type="button" class="btn-perfil btn-guardar" onclick="actualizarPerfil()">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                    <button type="button" class="btn-perfil btn-volver" onclick="window.location.href='inicio.html'">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                </div>
+            </form>
         </div>
-
-        <div class="form-group">
-            <label for="correo">Correo electrónico:</label>
-            <input type="email" id="correo" required readonly>
-        </div>
-
-        <div class="form-group">
-            <label for="fechaNacimiento">Fecha de Nacimiento:</label>
-            <input type="date" id="fechaNacimiento" required>
-        </div>
-
-        <div class="form-group">
-            <label for="claveActual">Contraseña actual (para cambios):</label>
-            <input type="password" id="claveActual">
-        </div>
-
-        <div class="form-group">
-            <label for="nuevaClave">Nueva contraseña (opcional):</label>
-            <input type="password" id="nuevaClave">
-        </div>
-
-        <div class="form-group">
-            <label for="confirmarNuevaClave">Confirmar nueva contraseña:</label>
-            <input type="password" id="confirmarNuevaClave">
-        </div>
-
-        <button type="button" onclick="actualizarPerfil()">Guardar cambios</button>
-        <button type="button" onclick="window.location.href='inicio.html'">Volver</button>
-    </form>
-
-    <div id="mensaje" class="error"></div>
+    </div>
 
     <script src="JS/App.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

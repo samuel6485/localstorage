@@ -60,7 +60,7 @@ function iniciarSesion(){
         return;
     }
 
-localStorage.setItem("usuarioActual", correo);
+localStorage.setItem("usuarioActivo", correo);
 window.location.href="inicio.html";
 
 
@@ -79,7 +79,7 @@ function mostrarBienvenida() {
         return;
     }
 
-    document.getElementById('mensajeBienvenida').innerHTML = `¡Bienvenido/a, <a href="perfil.html">${datos.nombres}</a>!`;
+    document.getElementById('mensajeBienvenida').innerHTML = `¡Bienvenido/a, <a href="perfil.html"> <br>  <br> <br> ${"VER PERFIL"}</a>`;
 
     mostrarTareas(); // Mostrar tareas al cargar
 }
@@ -224,4 +224,126 @@ document.getElementById('nombres').value = datos.nombres || '';
 document.getElementById('apellidos').value = datos.apellidos || '';
 document.getElementById('correo').value = datos.correo || '';
 document.getElementById('fechaNacimiento').value = datos.fechaNacimiento || '';
+}
+
+// Mostrar mensajes de estado
+function mostrarMensaje(tipo, texto) {
+    let exito = document.getElementById("mensajeExito");
+    let error = document.getElementById("mensajeError");
+
+    exito.classList.remove("show");
+    error.classList.remove("show");
+
+    if (tipo === "exito") {
+        document.getElementById("textoExito").textContent = texto;
+        exito.classList.add("show");
+    } else {
+        document.getElementById("textoError").textContent = texto;
+        error.classList.add("show");
+    }
+
+    setTimeout(() => {
+        exito.classList.remove("show");
+        error.classList.remove("show");
+    }, 3000);
+}
+
+
+// Cargar datos del usuario al abrir la página
+function cargarDatosUsuario() {
+    let correoActivo = localStorage.getItem("usuarioActivo");
+    if (!correoActivo) return;
+
+    let datos = JSON.parse(localStorage.getItem("usuario_" + correoActivo));
+    if (!datos) return;
+
+    document.getElementById("nombres").value = datos.nombres;
+    document.getElementById("apellidos").value = datos.apellidos;
+    document.getElementById("correo").value = datos.correo;
+    document.getElementById("fechaNacimiento").value = datos.fechaNacimiento;
+
+    document.getElementById("nombreCompleto").textContent = datos.nombres + " " + datos.apellidos;
+    document.getElementById("correoMostrado").textContent = datos.correo;
+}
+
+
+// Editar un dato puntual del usuario
+function editarDatoUsuario(campo, valor) {
+    let correoActivo = localStorage.getItem("usuarioActivo");
+    if (!correoActivo) return;
+
+    let ruta = "usuario_" + correoActivo;
+    let datos = JSON.parse(localStorage.getItem(ruta));
+
+    datos[campo] = valor;
+
+    localStorage.setItem(ruta, JSON.stringify(datos));
+}
+
+
+// Guardar cambios del perfil
+function actualizarPerfil() {
+
+    let correoActivo = localStorage.getItem("usuarioActivo");
+    if (!correoActivo) {
+        mostrarMensaje("error", "No hay usuario activo");
+        return;
+    }
+
+    let datos = JSON.parse(localStorage.getItem("usuario_" + correoActivo));
+
+    let nombres = document.getElementById("nombres").value.trim();
+    let apellidos = document.getElementById("apellidos").value.trim();
+    let fechaNacimiento = document.getElementById("fechaNacimiento").value;
+    let claveActual = document.getElementById("claveActual").value;
+    let nuevaClave = document.getElementById("nuevaClave").value;
+    let confirmarNuevaClave = document.getElementById("confirmarNuevaClave").value;
+
+    if (!nombres || !apellidos || !fechaNacimiento) {
+        mostrarMensaje("error", "Todos los campos personales son obligatorios");
+        return;
+    }
+
+    // Actualizar datos básicos
+    editarDatoUsuario("nombres", nombres);
+    editarDatoUsuario("apellidos", apellidos);
+    editarDatoUsuario("fechaNacimiento", fechaNacimiento);
+
+    datos = JSON.parse(localStorage.getItem("usuario_" + correoActivo));
+
+    // Cambio de contraseña
+    if (nuevaClave || confirmarNuevaClave) {
+
+        if (!claveActual) {
+            mostrarMensaje("error", "Debes ingresar tu contraseña actual");
+            return;
+        }
+
+        if (claveActual !== datos.clave) {
+            mostrarMensaje("error", "La contraseña actual es incorrecta");
+            return;
+        }
+
+        if (nuevaClave.length < 8) {
+            mostrarMensaje("error", "La nueva contraseña debe tener más de 8 caracteres");
+            return;
+        }
+
+        if (nuevaClave !== confirmarNuevaClave) {
+            mostrarMensaje("error", "Las contraseñas no coinciden");
+            return;
+        }
+
+        editarDatoUsuario("clave", nuevaClave);
+    }
+
+    mostrarMensaje("exito", "Perfil actualizado correctamente");
+    cargarDatosUsuario();
+}
+
+
+// Cerrar sesión
+function cerrarSesion() {
+    localStorage.removeItem("usuarioActivo");
+    window.location.href = "index.html";
 }
